@@ -4,7 +4,14 @@
 <img src="https://i.pinimg.com/originals/42/b4/22/42b4229a9ec3145edaa895b2415dd720.gif" alt="Banner" width="100%" />
 
 ## 📌 About Me
-- 💡 <em>✏️ A sentence about you and what you do.</em>
+- 💡 <em>**I teach silicon to sense, models to think, and web apps to make it all useful.**
+
+A few other angles:
+
+- From sensor to server to screen, I like building the whole signal path.
+- Fluent in volts, vectors and full stack.
+- I build things that sense the world, make sense of it, and then do something about it.
+- Somewhere between a circuit board and a neural network, probably debugging both.</em>
 
 
 ## 📊 GitHub Stats & Trophies
