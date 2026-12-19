@@ -1,0 +1,99 @@
+{
+  "username": "Hrithik010207",
+  "createdAt": "2025-06-03T15:35:58Z",
+  "fetchedAt": "2026-12-18",
+  "totalContributions": 86,
+  "topLanguages": [
+    {
+      "name": "HTML",
+      "ratio": 0.7525385261331714
+    },
+    {
+      "name": "CSS",
+      "ratio": 0.1405194798561119
+    },
+    {
+      "name": "JavaScript",
+      "ratio": 0.10694199401071673
+    }
+  ],
+  "epochLanguages": [
+    {
+      "epoch": 0,
+      "lang": "HTML"
+    },
+    {
+      "epoch": 1,
+      "lang": "CSS"
+    },
+    {
+      "epoch": 2,
+      "lang": "CSS"
+    }
+  ],
+  "currentStreak": 0,
+  "maxStreak": 3,
+  "longestGapDays": 237,
+  "gapsOver60d": 2,
+  "weekendRatio": 0.7209,
+  "potWeeks": [
+    4,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    2,
+    1,
+    1,
+    1,
+    0,
+    2,
+    0,
+    0
+  ],
+  "weeklyCv": 5.1224,
+  "burstiness": 0.9419,
+  "repoCount": 4,
+  "topRepoShare": 0.6986,
+  "flagshipCount": 1,
+  "isOrg": false
+}
