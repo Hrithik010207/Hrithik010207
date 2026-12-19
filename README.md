@@ -20,6 +20,9 @@
 <p align="center">
   <img src="https://raw.githubusercontent.com/Hrithik010207/Hrithik010207/main/assets/hdr-binary-self.svg" alt="01 — Binary Self" width="100%">
 </p>
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Hrithik010207/Hrithik010207/main/assets/binary-portrait.png" alt="Monochrome binary ASCII portrait: only 0 and 1 digits, in white and light grey on a pure black background, form a detailed portrait from an original photograph." width="560">
+</p>
 
 <a name="telemetry"></a>
 <p align="center">

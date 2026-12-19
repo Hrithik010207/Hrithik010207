@@ -27,13 +27,20 @@ const ROWS = Math.round(COLS * (meta.height / meta.width) / 1.62);
 const pitchY = H / ROWS;
 
 // Luminance grid: blur a little first to soften the source halftone dots,
-// then average each cell with a Lanczos resize.
-const raw = await sharp(src)
-  .greyscale()
+// then average each cell with a Lanczos resize. Colour is judged by its
+// strongest channel (plus a little plain luma) so saturated colour, like the
+// blue halo and headphones in the source art, keeps its glow in monochrome.
+const rgb = await sharp(src)
   .blur(1.4)
   .resize(COLS, ROWS, { fit: 'fill', kernel: 'lanczos3' })
+  .removeAlpha()
   .raw()
   .toBuffer();
+const raw = Buffer.alloc(COLS * ROWS);
+for (let i = 0; i < COLS * ROWS; i++) {
+  const r = rgb[i * 3], g = rgb[i * 3 + 1], b = rgb[i * 3 + 2];
+  raw[i] = Math.round(0.72 * Math.max(r, g, b) + 0.28 * (0.3 * r + 0.59 * g + 0.11 * b));
+}
 
 const n = COLS * ROWS;
 const L = new Float32Array(n);
@@ -84,7 +91,7 @@ function boxBlur(a, w, h, r) {
 const blur = boxBlur(tone, COLS, ROWS, 2);
 const shaped = new Float32Array(n);
 for (let i = 0; i < n; i++) {
-  shaped[i] = Math.min(1, Math.max(0, tone[i] + 0.85 * (tone[i] - blur[i])));
+  shaped[i] = Math.min(1, Math.max(0, tone[i] + 0.7 * (tone[i] - blur[i])));
 }
 // Re-stretch after the detail boost so facial features get the full tonal range.
 {
@@ -96,14 +103,14 @@ for (let i = 0; i < n; i++) {
     for (let v = 0; v < 256; v++) { acc += h2[v]; if (acc >= target) return v / 255; }
     return 1;
   };
-  const sLo = p2(0.02), sHi = Math.max(p2(0.99), sLo + 0.2);
+  const sLo = p2(0.02), sHi = Math.max(p2(0.9995), sLo + 0.2);
   for (let i = 0; i < n; i++) shaped[i] = Math.min(1, Math.max(0, (shaped[i] - sLo) / (sHi - sLo)));
 }
 // Density curve: background falls to pure black; dark clothing keeps a few digits.
 const density = new Float32Array(n);
 for (let i = 0; i < n; i++) {
   const l = shaped[i];
-  density[i] = l < 0.10 ? 0 : Math.pow((l - 0.10) / 0.90, 1.05);
+  density[i] = l < 0.07 ? 0 : Math.pow((l - 0.07) / 0.93, 0.95);
 }
 
 if (process.argv.includes('--debug')) {
